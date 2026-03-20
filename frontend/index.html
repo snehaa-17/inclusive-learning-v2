@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IncluLearn v2 – AI Inclusive Learning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <!-- TensorFlow.js + Speech Commands Model -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/speech-commands@0.5.4/dist/speech-commands.min.js"></script>
+  <link rel="stylesheet" href="src/styles/main.css"/>
+</head>
+<body>
+
+<!-- ════════════ LOGIN ════════════ -->
+<div id="page-login" class="page active">
+  <div class="auth-split">
+    <div class="auth-left">
+      <div class="auth-left-content">
+        <div class="brand"><span class="brand-icon">◈</span><span class="brand-name">IncluLearn</span></div>
+        <h1>Education without barriers.</h1>
+        <p>AI-powered learning for students with visual, hearing, and speech impairments.</p>
+        <div class="feature-pills">
+          <span>👁️ Screen Reader</span>
+          <span>🎤 Live Captions</span>
+          <span>🤖 TensorFlow.js</span>
+          <span>🗣️ Text-to-Speech</span>
+          <span>🔐 JWT Auth</span>
+          <span>🍃 MongoDB</span>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Sign in to your learning space</p>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••"/>
+        </div>
+        <div id="login-error" class="error-msg"></div>
+        <button class="btn-primary" onclick="handleLogin()">
+          <span id="login-btn-text">Sign In</span>
+        </button>
+        <p class="switch-link">New here? <a onclick="showPage('page-register')">Create account</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ REGISTER ════════════ -->
+<div id="page-register" class="page">
+  <div class="auth-split">
+    <div class="auth-left">
+      <div class="auth-left-content">
+        <div class="brand"><span class="brand-icon">◈</span><span class="brand-name">IncluLearn</span></div>
+        <h1>Built for every learner.</h1>
+        <p>Create your account and choose the accessibility tools that work best for you.</p>
+        <div class="feature-pills">
+          <span>🧠 NLP-powered</span>
+          <span>📊 Progress Tracking</span>
+          <span>🔒 Secure Auth</span>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <h2>Create account</h2>
+        <p class="auth-sub">Start your inclusive learning journey</p>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" placeholder="Your name"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-password" placeholder="Min. 6 characters"/>
+        </div>
+        <div id="reg-error" class="error-msg"></div>
+        <button class="btn-primary" onclick="handleRegister()">
+          <span id="reg-btn-text">Create Account</span>
+        </button>
+        <p class="switch-link">Already have an account? <a onclick="showPage('page-login')">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ DISABILITY SELECT ════════════ -->
+<div id="page-select" class="page">
+  <div class="select-wrap">
+    <div class="brand" style="justify-content:center;margin-bottom:2rem">
+      <span class="brand-icon">◈</span><span class="brand-name">IncluLearn</span>
+    </div>
+    <h1 class="select-title">How can we support you?</h1>
+    <p class="select-sub">Choose your accessibility mode — you can change this anytime</p>
+    <div class="disability-grid">
+      <div class="disability-card" onclick="enterPlatform('visual')">
+        <div class="dcard-glow glow-purple"></div>
+        <div class="dcard-icon">👁️</div>
+        <h2>Visual Impairment</h2>
+        <p>Screen readers, speech-to-text, AI image descriptions</p>
+        <div class="dcard-tags"><span>Screen Reader</span><span>Speech-to-Text</span><span>Image AI</span></div>
+      </div>
+      <div class="disability-card" onclick="enterPlatform('hearing')">
+        <div class="dcard-glow glow-blue"></div>
+        <div class="dcard-icon">👂</div>
+        <h2>Hearing Impairment</h2>
+        <p>Live captions, transcription, visual audio representation</p>
+        <div class="dcard-tags"><span>Live Captions</span><span>Transcription</span><span>Waveform</span></div>
+      </div>
+      <div class="disability-card" onclick="enterPlatform('speech')">
+        <div class="dcard-glow glow-green"></div>
+        <div class="dcard-icon">🗣️</div>
+        <h2>Speech Impairment</h2>
+        <p>Text-to-speech, AAC board, TensorFlow voice commands</p>
+        <div class="dcard-tags"><span>TTS</span><span>AAC Board</span><span>TF.js AI</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ DASHBOARD ════════════ -->
+<div id="page-dashboard" class="page">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-icon">◈</span><span class="brand-name">IncluLearn</span></div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" onclick="showSection('home',this)"><span>🏠</span>Dashboard</a>
+      <a class="nav-item" onclick="showSection('learn',this)"><span>📚</span>Learn</a>
+      <a class="nav-item" onclick="showSection('tools',this)"><span>🛠️</span>AI Tools</a>
+      <a class="nav-item" onclick="showSection('tfjs',this)"><span>🤖</span>TF.js Model</a>
+      <a class="nav-item" onclick="showSection('progress',this)"><span>📊</span>Progress</a>
+    </nav>
+    <div class="sidebar-mode">
+      <span id="mode-icon">👁️</span>
+      <span id="mode-label">Visual Mode</span>
+    </div>
+    <div class="sidebar-user">
+      <div class="s-avatar" id="s-avatar">SK</div>
+      <div><div id="s-name" class="s-name">Sneha</div><div class="s-role">Student</div></div>
+    </div>
+    <button class="btn-logout" onclick="handleLogout()">Sign Out</button>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div><h2 id="dash-greeting">Good morning 👋</h2><p id="dash-sub">Your personalized learning space</p></div>
+      <div class="topbar-right">
+        <div id="api-status" class="api-badge offline">● Backend Offline</div>
+        <div class="avatar" id="top-avatar">SK</div>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <section id="section-home" class="dash-section active">
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num" id="s-lessons">0</div><div class="stat-label">Lessons Done</div><div class="stat-bar"><div class="stat-fill" id="sf-lessons" style="width:0%"></div></div></div>
+        <div class="stat-card"><div class="stat-num" id="s-time">0m</div><div class="stat-label">Learning Time</div><div class="stat-bar"><div class="stat-fill" id="sf-time" style="width:0%"></div></div></div>
+        <div class="stat-card"><div class="stat-num" id="s-acc">0%</div><div class="stat-label">Accuracy</div><div class="stat-bar"><div class="stat-fill" id="sf-acc" style="width:0%"></div></div></div>
+        <div class="stat-card"><div class="stat-num" id="s-streak">0🔥</div><div class="stat-label">Day Streak</div><div class="stat-bar"><div class="stat-fill" id="sf-streak" style="width:0%"></div></div></div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Continue Learning</h3>
+          <div class="course-list">
+            <div class="course-item"><div class="course-icon">🧮</div><div class="course-info"><strong>Mathematics</strong><p>Module 3: Quadratic Equations</p><div class="mini-bar"><div style="width:60%"></div></div></div><button class="btn-small" onclick="completeLesson('math',12,88)">Resume</button></div>
+            <div class="course-item"><div class="course-icon">🔬</div><div class="course-info"><strong>Science</strong><p>Module 2: Kinematics</p><div class="mini-bar"><div style="width:30%"></div></div></div><button class="btn-small" onclick="completeLesson('science',8,75)">Resume</button></div>
+            <div class="course-item"><div class="course-icon">💻</div><div class="course-info"><strong>Computer Science</strong><p>Module 5: Python Functions</p><div class="mini-bar"><div style="width:80%"></div></div></div><button class="btn-small" onclick="completeLesson('cs',15,95)">Resume</button></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Quick Tools</h3>
+          <div class="quick-tools" id="quick-tools"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARN -->
+    <section id="section-learn" class="dash-section">
+      <h3 class="section-title">Your Courses</h3>
+      <div class="courses-grid">
+        <div class="cg-card"><div class="cg-top" style="background:linear-gradient(135deg,#667eea,#764ba2)">🧮</div><div class="cg-body"><strong>Mathematics</strong><p>Algebra, Geometry, Calculus</p><div class="mini-bar"><div style="width:60%"></div></div><span class="tag">60%</span><button class="btn-small" style="margin-top:0.5rem" onclick="completeLesson('math',10,85)">Mark Complete</button></div></div>
+        <div class="cg-card"><div class="cg-top" style="background:linear-gradient(135deg,#f093fb,#f5576c)">🔬</div><div class="cg-body"><strong>Science</strong><p>Physics, Chemistry, Biology</p><div class="mini-bar"><div style="width:30%"></div></div><span class="tag">30%</span><button class="btn-small" style="margin-top:0.5rem" onclick="completeLesson('science',8,78)">Mark Complete</button></div></div>
+        <div class="cg-card"><div class="cg-top" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">💻</div><div class="cg-body"><strong>Computer Science</strong><p>Python, DSA, Web Dev</p><div class="mini-bar"><div style="width:80%"></div></div><span class="tag">80%</span><button class="btn-small" style="margin-top:0.5rem" onclick="completeLesson('cs',15,92)">Mark Complete</button></div></div>
+        <div class="cg-card"><div class="cg-top" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">📖</div><div class="cg-body"><strong>English</strong><p>Grammar, Comprehension</p><div class="mini-bar"><div style="width:45%"></div></div><span class="tag">45%</span><button class="btn-small" style="margin-top:0.5rem" onclick="completeLesson('english',6,80)">Mark Complete</button></div></div>
+      </div>
+    </section>
+
+    <!-- AI TOOLS -->
+    <section id="section-tools" class="dash-section">
+      <h3 class="section-title">Assistive AI Tools</h3>
+      <div id="tools-container"></div>
+    </section>
+
+    <!-- TENSORFLOW.JS -->
+    <section id="section-tfjs" class="dash-section">
+      <h3 class="section-title">🤖 TensorFlow.js – Speech Command Recognition</h3>
+      <div class="panel" style="margin-bottom:1.25rem">
+        <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:1.25rem">This uses a real <strong>on-device TensorFlow.js model</strong> trained to recognize spoken words. No internet API call — everything runs in your browser.</p>
+        <div class="tf-status-row">
+          <div class="tf-status" id="tf-status">⏳ Model not loaded</div>
+          <button class="btn-tool" id="tf-load-btn" onclick="loadTFModel()">Load TF.js Model</button>
+        </div>
+        <div id="tf-loading-bar" style="display:none;margin-top:1rem">
+          <div style="height:4px;background:var(--border);border-radius:2px">
+            <div id="tf-bar-fill" style="height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;transition:width 0.3s"></div>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.4rem" id="tf-load-msg">Downloading model weights...</p>
+        </div>
+      </div>
+      <div class="panel" id="tf-panel" style="display:none">
+        <h3 style="margin-bottom:0.5rem">🎤 Speak a command</h3>
+        <p style="color:var(--text-muted);font-size:0.84rem;margin-bottom:1rem">Say words like: <strong>yes, no, up, down, left, right, go, stop, zero–nine</strong></p>
+        <div class="tf-mic-area">
+          <div class="tf-wave" id="tf-wave">
+            <div class="tw-bar"></div><div class="tw-bar"></div><div class="tw-bar"></div>
+            <div class="tw-bar"></div><div class="tw-bar"></div><div class="tw-bar"></div>
+            <div class="tw-bar"></div><div class="tw-bar"></div><div class="tw-bar"></div>
+          </div>
+          <div id="tf-result" class="tf-result">Waiting for speech...</div>
+          <div id="tf-confidence" class="tf-confidence"></div>
+        </div>
+        <div class="tool-actions" style="margin-top:1rem">
+          <button class="btn-tool" id="tf-listen-btn" onclick="toggleTFListening()">▶ Start Listening</button>
+          <button class="btn-tool outline" onclick="resetTF()">↺ Reset</button>
+        </div>
+        <div id="tf-history" class="tf-history"></div>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="section-progress" class="dash-section">
+      <h3 class="section-title">Your Progress</h3>
+      <div class="progress-grid">
+        <div class="panel">
+          <h4>Weekly Activity</h4>
+          <div class="bar-chart">
+            <div class="bar-item"><div class="bar" style="height:40%"></div><span>Mon</span></div>
+            <div class="bar-item"><div class="bar" style="height:70%"></div><span>Tue</span></div>
+            <div class="bar-item"><div class="bar" style="height:55%"></div><span>Wed</span></div>
+            <div class="bar-item"><div class="bar" style="height:90%"></div><span>Thu</span></div>
+            <div class="bar-item"><div class="bar" style="height:60%"></div><span>Fri</span></div>
+            <div class="bar-item"><div class="bar" style="height:30%"></div><span>Sat</span></div>
+            <div class="bar-item"><div class="bar" style="height:80%"></div><span>Sun</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h4>Skill Mastery</h4>
+          <div class="skill-list">
+            <div class="skill-row"><span>Speech Recognition</span><div class="skill-bar"><div style="width:85%"></div></div><span>85%</span></div>
+            <div class="skill-row"><span>Reading Comprehension</span><div class="skill-bar"><div style="width:72%"></div></div><span>72%</span></div>
+            <div class="skill-row"><span>Math Problem Solving</span><div class="skill-bar"><div style="width:60%"></div></div><span>60%</span></div>
+            <div class="skill-row"><span>Gesture Communication</span><div class="skill-bar"><div style="width:48%"></div></div><span>48%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="src/components/app.js"></script>
+<script src="src/components/tfmodel.js"></script>
+<script src="src/components/tools.js"></script>
+</body>
+</html>
